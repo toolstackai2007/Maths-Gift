@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Twelve Gifts of Mathematics</title>
+<meta name="claude:search" content="A Christmas-themed page with twelve gift boxes. Tap a box to open it and reveal a famous quote about mathematics, with its author. Falling snow, colorful ribbons, and a counter of gifts opened. Similar to an advent calendar.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6efe4; --bg2:#ecdfcb; --ink:#1d2a3a; --muted:#5b6675;
+  --card:#fffaf0; --gold:#b9852a; --shadow:rgba(40,30,10,.28);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1a2b;--bg2:#162640;--ink:#f3ead8;--muted:#a9b4c6;--card:#1b2c46;--gold:#e8bd62;--shadow:rgba(0,0,0,.5)}
+}
+:root[data-theme="dark"]{--bg:#0e1a2b;--bg2:#162640;--ink:#f3ead8;--muted:#a9b4c6;--card:#1b2c46;--gold:#e8bd62;--shadow:rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:36px 20px 48px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,8vw,3.2rem);line-height:1.05;margin:0 0 10px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:34ch;line-height:1.5}
+.count{text-align:center;font-family:var(--serif);font-style:italic;color:var(--gold);margin-bottom:22px;min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr);gap:24px}}
+.box{all:unset;box-sizing:border-box;cursor:pointer;position:relative;aspect-ratio:1/1;display:block;-webkit-tap-highlight-color:transparent}
+.box:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:8px}
+.body,.lid{position:absolute;left:4%;right:4%;background:var(--c);box-shadow:0 8px 14px -6px var(--shadow)}
+.body{bottom:2%;top:34%;border-radius:0 0 8px 8px;display:grid;place-items:center;overflow:hidden}
+.lid{top:14%;height:24%;left:0;right:0;border-radius:6px;transform-origin:left top;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .4s .3s;z-index:2;background:color-mix(in srgb,var(--c) 88%,#fff)}
+.rib-v{position:absolute;top:0;bottom:0;left:calc(50% - 7%);width:14%;background:var(--r)}
+.lid .rib-v{top:0;bottom:0}
+.bow{position:absolute;left:50%;top:-34%;width:46%;height:46%;transform:translateX(-50%);transition:transform .5s,opacity .4s .2s}
+.bow::before,.bow::after{content:"";position:absolute;top:10%;width:50%;height:72%;border:5px solid var(--r);border-radius:60% 40% 60% 40%}
+.bow::before{left:-6%;transform:rotate(-24deg)}
+.bow::after{right:-6%;transform:rotate(24deg) scaleX(-1)}
+.sym{position:relative;z-index:1;font-family:var(--serif);font-weight:700;font-size:clamp(1.4rem,6vw,2.2rem);color:rgba(255,255,255,.92);text-shadow:0 1px 0 rgba(0,0,0,.25);transition:transform .3s}
+.box:hover .body{filter:brightness(1.08)}
+.box:not(.open):hover .lid{transform:translateY(-4px) rotate(-3deg)}
+.box.open .lid{transform:rotate(-62deg) translate(-8%,-30%);opacity:.0}
+.box.open .bow{transform:translateX(-50%) translateY(-60%) scale(.6);opacity:0}
+.box.open .body{filter:saturate(.55) brightness(.85)}
+.box.open .sym::after{content:"✓";position:absolute;right:-14px;top:-10px;font-size:.55em;color:var(--gold)}
+.box.locked{opacity:.4;cursor:not-allowed}
+.box.locked:hover .lid{transform:none}
+.box.locked:hover .body{filter:none}
+.scrim{position:fixed;inset:0;z-index:5;display:none;place-items:center;background:rgba(5,10,20,.66);padding:20px}
+.scrim.on{display:grid}
+.card{position:relative;max-width:440px;width:100%;background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:34px 26px 24px;text-align:center;box-shadow:0 20px 50px var(--shadow);animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.card .big{font-family:var(--serif);font-size:3rem;color:var(--gold);line-height:1;margin-bottom:12px}
+blockquote{margin:0 0 14px;font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,5vw,1.55rem);line-height:1.4}
+.who{color:var(--muted);margin:0 0 22px}
+.btn{font:500 1rem var(--sans);background:var(--gold);color:#1d1405;border:0;border-radius:999px;padding:11px 24px;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:28px}
+.tools .btn{background:transparent;color:var(--ink);border:1.5px solid var(--gold)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <h1>Twelve gifts of mathematics</h1>
+  <p class="sub">Pick one box to unwrap a thought from the great mathematicians. You only get one gift, so choose well.</p>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+  
+</main>
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-label="Your quote">
+  <div class="card">
+    <div class="big" id="qs">π</div>
+    <blockquote id="qt"></blockquote>
+    <p class="who" id="qa"></p><p class="who" id="qn" style="margin-top:-10px"></p>
+    <button class="btn" id="close">Close</button>
+  </div>
+</div>
+<script>
+var Q=[
+["π","Mathematics is the queen of the sciences, and number theory is the queen of mathematics.","Carl Friedrich Gauss","#a4232f","#e8bd62"],
+["∞","In mathematics the art of proposing a question must be held of higher value than solving it.","Georg Cantor","#1f6b4a","#f0d58a"],
+["√","Mathematics, rightly viewed, possesses not only truth, but supreme beauty.","Bertrand Russell","#2c5aa0","#f3ead8"],
+["∑","Number rules the universe.","Pythagoras (attributed)","#8a2a6b","#f0d58a"],
+["∫","Pure mathematics is, in its way, the poetry of logical ideas.","Albert Einstein (attributed)","#b9552a","#f3ead8"],
+["φ","Where there is matter, there is geometry.","Johannes Kepler","#1c7c7d","#f0d58a"],
+["Δ","The essence of mathematics lies in its freedom.","Georg Cantor","#a4232f","#f3ead8"],
+["θ","Wherever there is number, there is beauty.","Proclus","#2f7a3a","#f0d58a"],
+["e","God made the integers; all else is the work of man.","Leopold Kronecker","#3b4aa8","#f3ead8"],
+["≠","We must know. We will know.","David Hilbert","#b2842a","#7a1f2b"],
+["∂","Mathematics is the language with which God has written the universe.","Galileo Galilei (attributed)","#7a1f2b","#e8bd62"],
+["∴","Life is good for only two things: discovering mathematics and teaching mathematics.","Siméon Poisson","#2a7f9e","#f3ead8"]
+];
+var grid=document.getElementById('grid'),scrim=document.getElementById('scrim'),opened={};
+function load(){try{opened=JSON.parse(localStorage.getItem('mathgifts_one')||'{}')}catch(e){opened={}}}
+function save(){try{localStorage.setItem('mathgifts_one',JSON.stringify(opened))}catch(e){}}
+function upd(){document.getElementById('count').textContent=Object.keys(opened).length?'Your gift is opened. Happy holidays!':'Twelve gifts waiting. Choose one.'}
+function build(){
+  grid.innerHTML='';
+  Q.forEach(function(q,i){
+    var b=document.createElement('button');var has=Object.keys(opened).length;b.className='box'+(opened[i]?' open':(has?' locked':''));
+    b.style.setProperty('--c',q[3]);b.style.setProperty('--r',q[4]);
+    b.setAttribute('aria-label','Gift '+(i+1)+(opened[i]?', opened':''));
+    b.innerHTML='<div class="body"><div class="rib-v"></div><span class="sym">'+q[0]+'</span></div><div class="lid"><div class="rib-v"></div><div class="bow"></div></div>';
+    b.onclick=function(){
+      var k=Object.keys(opened);
+      if(k.length&&!opened[i]){show(Q[k[0]],true);return}
+      if(!opened[i]){opened[i]=1;save();b.classList.add('open');var all=grid.children;for(var j=0;j<all.length;j++)if(j!==i)all[j].classList.add('locked');upd()}
+      show(q);
+    };
+    grid.appendChild(b);
+  });
+  upd();
+}
+function show(q,note){
+  document.getElementById('qs').textContent=q[0];
+  document.getElementById('qt').textContent='\u201C'+q[1]+'\u201D';
+  document.getElementById('qa').textContent='\u2014 '+q[2];
+  document.getElementById('qn').textContent=note?'You already opened your gift. Here it is again.':'';
+  scrim.classList.add('on');document.getElementById('close').focus();
+}
+function hide(){scrim.classList.remove('on')}
+document.getElementById('close').onclick=hide;
+scrim.onclick=function(e){if(e.target===scrim)hide()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+
+load();build();
+// snow
+var cv=document.getElementById('snow'),cx=cv.getContext('2d'),W,H,fl=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<60;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:1+Math.random()*2.5,s:.3+Math.random()*.9,d:Math.random()*6});
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function tick(t){
+  cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.8)';
+  fl.forEach(function(f){
+    if(!still){f.y+=f.s;f.x+=Math.sin(t/1200+f.d)*.4}
+    if(f.y>H){f.y=-5;f.x=Math.random()*W}
+    cx.beginPath();cx.arc(f.x%W,f.y,f.r,0,6.3);cx.fill();
+  });
+  if(!still)requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
